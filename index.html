@@ -425,7 +425,7 @@
         .rating-divider { width: 1px; height: 24px; background: #E5E7EB; }
 
         /* ============================================================
-           COOKIE CONSENT — compact, non-blocking
+           COOKIE CONSENT
            ============================================================ */
         .ck-notice,
         .ck-settings,
@@ -434,7 +434,6 @@
         .ck-settings.is-open,
         .ck-toast.is-open { pointer-events: auto; }
 
-        /* ===== FIRST-VISIT NOTICE (desktop: lower-middle, 65–70% down, ~540px wide) ===== */
         .ck-notice { position: fixed; left: 50%; bottom: 24vh; transform: translateX(-50%) translateY(16px); width: calc(100% - 32px); max-width: 540px; background: #FFFFFF; border: 1px solid rgba(11, 94, 90, 0.10); border-radius: 18px; box-shadow: 0 24px 60px rgba(6, 40, 38, 0.18), 0 8px 22px rgba(6, 40, 38, 0.08); padding: 18px 20px; z-index: 10002; opacity: 0; visibility: hidden; transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease; }
         .ck-notice.is-open { opacity: 1; visibility: visible; transform: translateX(-50%) translateY(0); }
 
@@ -458,10 +457,6 @@
         .ck-btn-ghost { background: #FFFFFF; color: var(--primary); border: 1px solid rgba(11, 94, 90, 0.22); }
         .ck-btn-ghost:active { background: rgba(11, 94, 90, 0.06); }
 
-        /* ===== SETTINGS PANEL =====
-           Desktop: centred (slightly below middle), ~540px wide to match the notice
-           Mobile: bottom card above the mobile nav (mobile media query below)
-        */
         .ck-settings { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%) scale(0.98); width: 540px; max-width: calc(100vw - 40px); background: #FFFFFF; border: 1px solid rgba(11, 94, 90, 0.10); border-radius: 18px; box-shadow: 0 24px 60px rgba(6, 40, 38, 0.20), 0 8px 22px rgba(6, 40, 38, 0.08); padding: 22px 22px 20px; z-index: 10003; opacity: 0; visibility: hidden; transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s ease; }
         .ck-settings.is-open { opacity: 1; visibility: visible; transform: translate(-50%, -50%) scale(1); }
 
@@ -484,22 +479,16 @@
         .ck-settings .ck-actions { margin-top: 16px; justify-content: stretch; }
         .ck-settings .ck-actions .ck-btn { flex: 1; }
 
-        /* ===== TOAST ===== */
         .ck-toast { position: fixed; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom)); transform: translateX(-50%) translateY(16px); background: #FFFFFF; border: 1px solid rgba(11, 94, 90, 0.12); border-radius: 12px; box-shadow: 0 18px 40px rgba(19, 43, 48, 0.18), 0 4px 12px rgba(19, 43, 48, 0.06); padding: 10px 16px; display: inline-flex; align-items: center; gap: 10px; font-size: 0.82rem; font-weight: 500; color: var(--text-dark); z-index: 10005; opacity: 0; visibility: hidden; transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s ease; max-width: calc(100vw - 32px); }
         .ck-toast.is-open { opacity: 1; visibility: visible; transform: translateX(-50%) translateY(0); }
         .ck-toast i { color: var(--primary); font-size: 0.9rem; }
 
-        /* ===== FLOATING REOPEN BUTTON ===== */
         .ck-fab { position: fixed; right: 20px; bottom: calc(20px + env(safe-area-inset-bottom)); width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(11, 94, 90, 0.14); background: #FFFFFF; color: var(--primary); display: none; align-items: center; justify-content: center; font-size: 1rem; cursor: pointer; box-shadow: 0 12px 26px rgba(19, 43, 48, 0.14), 0 2px 6px rgba(19, 43, 48, 0.06); z-index: 9000; -webkit-tap-highlight-color: transparent; padding: 0; }
         .ck-fab.is-visible { display: inline-flex; }
         .ck-fab > i { pointer-events: none; }
         .ck-fab:active { transform: scale(0.96); box-shadow: 0 6px 14px rgba(19, 43, 48, 0.12); }
 
-        /* ============================================================
-           MOBILE OVERRIDES (≤768px)
-           ============================================================ */
         @media (max-width: 768px) {
-            /* First-visit notice — bottom card above mobile nav */
             .ck-notice { left: 10px; right: 10px; width: auto; max-width: none; transform: translateY(16px); bottom: calc(88px + env(safe-area-inset-bottom)); padding: 16px 16px 14px; border-radius: 14px; }
             .ck-notice.is-open { transform: translateY(0); }
             .ck-close { top: 6px; right: 6px; }
@@ -510,15 +499,12 @@
             .ck-actions { margin-top: 12px; flex-direction: column-reverse; }
             .ck-btn { width: 100%; padding: 12px 16px; }
 
-            /* Settings panel — bottom card above mobile nav */
             .ck-settings { left: 10px; right: 10px; top: auto; width: auto; max-width: none; bottom: calc(88px + env(safe-area-inset-bottom)); transform: translateY(16px) scale(1); padding: 18px 16px 16px; border-radius: 14px; }
             .ck-settings.is-open { transform: translateY(0) scale(1); }
             .ck-settings .ck-actions { flex-direction: row; }
 
-            /* Toast — above mobile nav */
             .ck-toast { bottom: calc(96px + env(safe-area-inset-bottom)); font-size: 0.78rem; }
 
-            /* FAB — above mobile nav, right side */
             .ck-fab { width: 40px; height: 40px; font-size: 0.9rem; right: 12px; bottom: calc(88px + env(safe-area-inset-bottom)); }
         }
 
@@ -527,9 +513,6 @@
             .ck-body { font-size: 0.76rem; }
         }
 
-        /* ============================================================
-           MOBILE-ONLY ELEMENTS — hidden at base
-           ============================================================ */
         .hero-eyebrow,
         .hero-location,
         .mobile-hero-content,
@@ -546,9 +529,6 @@
             display: none;
         }
 
-        /* ============================================================
-           MOBILE INTERFACE (≤768px) — existing site styles
-           ============================================================ */
         @media (max-width: 768px) {
 
             :root {
@@ -999,12 +979,6 @@
             .mp-price { font-size: 0.79rem; }
         }
 
-        /* ============================================================
-           Desktop-only refinement — "Select Your Service" cards
-           Scope: index.html #book → .service-selector → .service-option
-           Does not affect #services, pricing, contact, footer,
-           navigation, cookie UI, or anything on mobile (≤768px).
-           ============================================================ */
         @media (min-width: 769px) {
             .booking-system .service-selector .service-option {
                 background: #FFFFFF;
@@ -1018,6 +992,15 @@
             .booking-system .service-selector .service-option:focus-visible {
                 outline: 2px solid var(--primary);
                 outline-offset: 3px;
+            }
+        }
+
+        /* ============================================================
+           APPROVED DESKTOP SCALING FIX
+           ============================================================ */
+        @media (min-width: 1025px) {
+            body {
+                zoom: 0.8;
             }
         }
     </style>
@@ -1439,20 +1422,6 @@
         }
     });
 
-    /* ============================================================
-       COOKIE CONSENT — session-based notice + manual settings panel
-
-       Notice (State A): shows on every new browser session unless the
-       user already acknowledged ("Got it") or dismissed (X) during
-       the current session.
-
-       Settings (State B): opens only when the user clicks
-       "Cookie settings" or the floating cookie icon.
-
-       Session state is kept in sessionStorage, so:
-       - Closing the tab/browser ends the session.
-       - Reopening the site in a new session shows the notice again.
-       ============================================================ */
     (function () {
         const SESSION_KEY = 'drsparkclean_cookie_session_v1';
         const CONSENT_VERSION = 1;
@@ -1496,7 +1465,6 @@
         function closeSettings() { settings.classList.remove('is-open'); }
         function showFab() { fab.classList.add('is-visible'); }
 
-        /* "Got it" — acknowledges the notice for this session */
         acceptBtn.addEventListener('click', function () {
             writeSession({ dismissed: true, acknowledged: true });
             closeNotice();
@@ -1505,7 +1473,6 @@
             showToast();
         });
 
-        /* X on the notice — dismisses for this session only */
         closeBtn.addEventListener('click', function () {
             const s = readSession();
             writeSession({ dismissed: true, acknowledged: s.acknowledged });
@@ -1514,7 +1481,6 @@
             showFab();
         });
 
-        /* "Cookie settings" from the notice */
         let settingsOpenedFromNotice = false;
         settingsBtn.addEventListener('click', function () {
             settingsOpenedFromNotice = true;
@@ -1537,7 +1503,6 @@
         settingsClose.addEventListener('click', closeSettingsAndMaybeReopenNotice);
         settingsDone.addEventListener('click', closeSettingsAndMaybeReopenNotice);
 
-        /* FAB always opens Cookie Settings */
         fab.addEventListener('click', function () {
             settingsOpenedFromNotice = false;
             openSettings();
@@ -1548,15 +1513,12 @@
             if (settings.classList.contains('is-open')) { closeSettingsAndMaybeReopenNotice(); return; }
         });
 
-        /* Initialisation — show the notice on every new session */
         function initialise() {
             const s = readSession();
             if (s.dismissed || s.acknowledged) {
-                /* Already handled in this session — just show the FAB */
                 showFab();
                 return;
             }
-            /* New session — show the notice */
             setTimeout(openNotice, 600);
         }
 
