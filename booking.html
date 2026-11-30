@@ -568,10 +568,16 @@
                 outline-offset: 3px;
             }
         }
-                /* Desktop-only scaling */
+                       /* Desktop-only scaling and footer alignment */
         @media (min-width: 1025px) {
             body {
                 zoom: 0.8;
+                min-height: 125vh;
+                display: flex;
+                flex-direction: column;
+            }
+            .booking-page {
+                flex: 1;
             }
         }
     </style>
